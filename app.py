@@ -21,8 +21,15 @@ STATE_FILE    = BASE_DIR / "system_state.json"
 PROGRESS_FILE = BASE_DIR / "progress.json"
 SESSION_FILE  = BASE_DIR / "session.json"
 
-app = Flask(__name__, static_folder=str(BASE_DIR), static_url_path="")
-CORS(app)
+app = Flask(__name__)
+CORS(app, origins=os.getenv("ALLOWED_ORIGINS", "http://localhost:5000,http://127.0.0.1:5000").split(","))
+
+@app.after_request
+def _sec_headers(resp):
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return resp
 
 
 @app.route("/health")
@@ -200,12 +207,24 @@ def setup():
 
     url_changed = sys_state.get("repo_url") != repo_url
 
+    repo_url_pattern = re.compile(
+        r"^https://(github\.com|gitlab\.com)/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?:\.git)?$"
+    )
+    if not repo_url_pattern.match(repo_url):
+        return jsonify({"error": "repo_url must be a GitHub or GitLab repository URL."}), 400
+
     # Clone if needed
     if not REPO_DIR.exists() or url_changed:
         if REPO_DIR.exists():
             import shutil; shutil.rmtree(REPO_DIR)
-        r = subprocess.run(["git", "clone", repo_url, str(REPO_DIR)],
-                           capture_output=True, text=True)
+        try:
+            r = subprocess.run(
+                ["git", "clone", "--depth", "1", "--", repo_url, str(REPO_DIR)],
+                capture_output=True, text=True, timeout=60,
+            )
+        except subprocess.TimeoutExpired:
+            app.logger.error("git clone timed out")
+            return jsonify({"error": "Repository clone timed out."}), 400
         if r.returncode != 0:
             app.logger.error("git clone failed: %s", r.stderr.strip())
             return jsonify({"error": "Unable to clone repository."}), 400
