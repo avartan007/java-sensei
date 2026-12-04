@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Java Sensei</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#0a0a0f; --surface:#111118; --s2:#1a1a24; --s3:#222230;
+  --border:#2a2a3a; --accent:#7c6af7; --a2:#f7c26a; --a3:#4ade80;
+  --red:#f87171; --text:#e8e8f0; --muted:#666680;
+  --mono:'JetBrains Mono',monospace; --sans:'Syne',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden;}
+
+/* layout */
+#app{display:flex;flex-direction:column;height:100vh;}
+header{border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;gap:14px;background:var(--surface);flex-shrink:0;}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.5px;}
+.logo em{color:var(--accent);font-style:normal;}
+.logo-sub{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+.hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.badge{background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:11px;font-family:var(--mono);color:var(--muted);}
+.badge.on{border-color:var(--accent);color:var(--accent);}
+.badge.warn{border-color:var(--a2);color:var(--a2);}
+.badge.fire{border-color:var(--a3);color:var(--a3);}
+
+.body{flex:1;display:grid;grid-template-columns:220px 1fr;overflow:hidden;}
+
+/* sidebar */
+aside{border-right:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;overflow-y:auto;}
+.aside-section{padding:18px 0 4px;}
+.aside-label{font-size:10px;font-family:var(--mono);color:var(--muted);padding:0 18px 8px;letter-spacing:2px;text-transform:uppercase;}
+.mod-btn{background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:12px;padding:8px 18px;text-align:left;cursor:pointer;border-left:3px solid transparent;transition:all .15s;display:flex;justify-content:space-between;align-items:center;width:100%;}
+.mod-btn:hover{color:var(--text);background:var(--s2);}
+.mod-btn.active{color:var(--accent);border-left-color:var(--accent);background:var(--s2);}
+.mod-btn .due-dot{background:var(--a2);border-radius:50%;width:6px;height:6px;flex-shrink:0;}
+.sdivider{height:1px;background:var(--border);margin:8px 0;}
+.stat-block{padding:12px 18px;}
+.stat-label{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.stat-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;}
+.stat-val{color:var(--a2);font-family:var(--mono);font-weight:700;}
+.sidebar-action{margin:4px 10px;}
+.sidebar-action button{width:100%;background:var(--s2);border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:11px;padding:7px;border-radius:6px;cursor:pointer;transition:all .15s;}
+.sidebar-action button:hover{color:var(--text);border-color:var(--accent);}
+
+/* content */
+.content{overflow-y:auto;padding:28px;display:flex;flex-direction:column;gap:20px;}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;}
+.panel h2{font-size:17px;font-weight:700;margin-bottom:5px;}
+.panel p{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6;}
+
+/* inputs */
+input[type=text]{flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:13px;padding:9px 13px;border-radius:8px;outline:none;transition:border-color .15s;}
+input[type=text]:focus{border-color:var(--accent);}
+input[type=text]::placeholder{color:var(--muted);}
+.input-row{display:flex;gap:10px;}
+
+/* buttons */
+button{background:var(--accent);color:#fff;border:none;font-family:var(--sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;cursor:pointer;transition:opacity .15s;}
+button:hover{opacity:.85;}
+button:disabled{opacity:.4;cursor:not-allowed;}
+.btn-ghost{background:var(--s2);color:var(--muted);border:1px solid var(--border);}
+.btn-ghost:hover{color:var(--text);opacity:1;}
+.btn-sm{padding:5px 12px;font-size:12px;}
+.btn-warn{background:var(--a2);color:#000;}
+
+/* mode cards */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;}
+.mode-card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .15s;}
+.mode-card:hover{border-color:var(--accent);}
+.mode-card.sel{border-color:var(--accent);background:rgba(124,106,247,.1);}
+.mode-icon{font-size:18px;margin-bottom:4px;}
+.mode-name{font-size:12px;font-weight:700;}
+.mode-desc{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4;}
+
+/* diff buttons */
+.diff-row{display:flex;gap:7px;margin-bottom:20px;}
+.diff-btn{background:var(--s2);border:1px solid var(--border);color:var(--muted);font-size:11px;font-family:var(--mono);padding:5px 13px;border-radius:6px;cursor:pointer;}
+.diff-btn.sel{border-color:var(--a2);color:var(--a2);background:rgba(247,194,106,.1);}
+
+/* due review banner */
+.due-banner{background:rgba(247,194,106,.07);border:1px solid rgba(247,194,106,.25);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;}
+.due-banner .due-text{flex:1;font-size:13px;}
+.due-banner .due-count{font-size:22px;font-weight:800;color:var(--a2);font-family:var(--mono);}
+
+/* resume banner */
+.resume-banner{background:rgba(124,106,247,.07);border:1px solid rgba(124,106,247,.25);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;}
+.resume-banner .rb-text{flex:1;}
+.resume-banner .rb-title{font-size:13px;font-weight:700;margin-bottom:2px;}
+.resume-banner .rb-sub{font-size:11px;color:var(--muted);font-family:var(--mono);}
+
+/* task */
+.task-title{font-size:19px;font-weight:700;margin-bottom:6px;}
+.task-meta{font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:10px;}
+.tag{display:inline-block;background:var(--s2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-size:10px;font-family:var(--mono);color:var(--muted);margin-right:4px;}
+.tag.c{border-color:rgba(124,106,247,.4);color:var(--accent);}
+.instr{background:var(--s2);border-left:3px solid var(--a2);padding:13px 15px;border-radius:0 8px 8px 0;font-size:13px;line-height:1.7;margin-bottom:16px;}
+.code-wrap{background:#080810;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px;}
+.code-hdr{background:var(--s2);border-bottom:1px solid var(--border);padding:7px 13px;display:flex;align-items:center;gap:7px;font-size:11px;font-family:var(--mono);color:var(--muted);}
+.dot{width:8px;height:8px;border-radius:50%;}
+textarea{width:100%;background:transparent;border:none;outline:none;color:#c9d1d9;font-family:var(--mono);font-size:13px;padding:14px;line-height:1.7;resize:vertical;min-height:200px;}
+.hint{background:rgba(247,194,106,.05);border:1px solid rgba(247,194,106,.2);border-radius:8px;padding:11px 14px;font-size:12px;color:var(--a2);font-family:var(--mono);line-height:1.6;display:none;margin-bottom:12px;}
+.hint.vis{display:block;}
+.action-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+
+/* feedback */
+.fb-panel{animation:rise .3s ease;}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.score-row{display:flex;align-items:center;gap:18px;margin-bottom:18px;}
+.score-num{font-size:52px;font-weight:800;font-family:var(--mono);line-height:1;}
+.score-num.g{color:var(--a3)}.score-num.o{color:var(--a2)}.score-num.r{color:var(--red);}
+.verdict{font-size:14px;font-weight:700;margin-bottom:3px;}
+.srs-note{font-size:11px;color:var(--muted);font-family:var(--mono);}
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.fb-card{background:var(--s2);border-radius:8px;padding:13px;}
+.fc-lbl{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;font-family:var(--mono);}
+.fc-txt{font-size:13px;line-height:1.6;}
+.insight{background:rgba(124,106,247,.08);border:1px solid rgba(124,106,247,.3);border-radius:8px;padding:13px 15px;font-size:13px;line-height:1.6;margin-bottom:14px;}
+.insight strong{color:var(--accent);font-size:10px;display:block;margin-bottom:5px;letter-spacing:1px;text-transform:uppercase;font-family:var(--mono);}
+.sol-code{background:#080810;border:1px solid var(--border);border-radius:8px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.7;color:#c9d1d9;white-space:pre-wrap;display:none;margin-top:8px;}
+.sol-code.vis{display:block;}
+
+/* loading / empty */
+.loading{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;padding:40px 0;}
+.spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{color:var(--muted);font-size:14px;padding:50px 0;text-align:center;}
+.empty .ico{font-size:36px;margin-bottom:10px;}
+
+/* setup status */
+.setup-status{margin-top:10px;font-size:12px;font-family:var(--mono);}
+.setup-status.ok{color:var(--a3);}
+.setup-status.err{color:var(--red);}
+.setup-status.info{color:var(--muted);}
+
+/* toast */
+#toast{position:fixed;bottom:22px;right:22px;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:11px 16px;font-size:13px;color:var(--text);display:none;z-index:999;max-width:280px;animation:rise .2s ease;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="logo">Java<em>Sensei</em></div>
+      <div class="logo-sub">learn by doing · spaced repetition · ai feedback</div>
+    </div>
+    <div class="hdr-right">
+      <span class="badge" id="b-repo">no repo</span>
+      <span class="badge" id="b-due" style="display:none"></span>
+      <span class="badge" id="b-streak" style="display:none"></span>
+      <span class="badge" id="b-attempts">0 attempts</span>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside>
+      <div class="aside-section">
+        <div class="aside-label">Modules</div>
+        <div id="module-list">
+          <button class="mod-btn active" onclick="setModule('',this)">📂 All modules</button>
+        </div>
+      </div>
+      <div class="sdivider"></div>
+      <div class="stat-block">
+        <div class="stat-label">Your Stats</div>
+        <div class="stat-row"><span>Attempts</span><span class="stat-val" id="s-att">0</span></div>
+        <div class="stat-row"><span>Topics</span><span class="stat-val" id="s-top">0</span></div>
+        <div class="stat-row"><span>Avg score</span><span class="stat-val" id="s-avg">—</span></div>
+        <div class="stat-row"><span>Due today</span><span class="stat-val" id="s-due">0</span></div>
+      </div>
+      <div class="sdivider"></div>
+      <div class="sidebar-action"><button onclick="showReindex()">↺ Re-index repo</button></div>
+      <div class="sidebar-action"><button onclick="showProgress()">📊 Progress detail</button></div>
+    </aside>
+
+    <div class="content" id="content">
+      <!-- dynamically rendered -->
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const API = '';  // same origin
+let S = {
+  ready: false,         // repo indexed?
+  module: '',
+  mode: 'fill_blank',
+  difficulty: 'medium',
+  task: null,           // current task (from session or newly generated)
+  modules: [],
+  progress: null,
+  dueCount: 0,
+};
+
+// ─── boot ────────────────────────────────────────────────────────────────────
+async function boot() {
+  showLoading('Starting up…');
+  try {
+    const b = await api('/api/boot');
+    const sys  = b.system;
+    const sess = b.session;
+    const ps   = b.progress_summary;
+
+    S.ready    = sys.indexed && sys.repo_cloned;
+    S.modules  = sys.modules || [];
+    S.dueCount = ps.due_count || 0;
+
+    // Restore last session state
+    S.module     = sess.last_module     || '';
+    S.mode       = sess.last_mode       || 'fill_blank';
+    S.difficulty = sess.last_difficulty || 'medium';
+    S.task       = sess.current_task    || null;
+
+    updateHeader(sys, ps);
+    renderModules(S.modules, S.module);
+
+    if (!S.ready) {
+      renderSetup();
+    } else {
+      renderDashboard();
+    }
+  } catch(e) {
+    showErr('Could not reach backend. Is the server running?\n\n' + e.message);
+  }
+}
+
+function updateHeader(sys, ps) {
+  const br = document.getElementById('b-repo');
+  if (sys.indexed) {
+    br.textContent = sys.repo_url ? sys.repo_url.split('/').slice(-2).join('/') : 'repo loaded';
+    br.classList.add('on');
+  } else {
+    br.textContent = 'no repo';
+  }
+  document.getElementById('b-attempts').textContent = `${ps.total_attempts} attempts`;
+  if (ps.due_count > 0) {
+    const bd = document.getElementById('b-due');
+    bd.textContent = `${ps.due_count} due`; bd.style.display=''; bd.className='badge warn';
+  }
+  if (ps.streak_today > 0) {
+    const bs = document.getElementById('b-streak');
+    bs.textContent = `🔥 ${ps.streak_today} today`; bs.style.display=''; bs.className='badge fire';
+  }
+  document.getElementById('s-att').textContent = ps.total_attempts;
+  document.getElementById('s-top').textContent = ps.topics_practiced;
+  document.getElementById('s-avg').textContent = ps.topics_practiced ? ps.avg_score + '%' : '—';
+  document.getElementById('s-due').textContent = ps.due_count;
+}
+
+// ─── setup screen ─────────────────────────────────────────────────────────────
+function renderSetup() {
+  content(`
+    <div class="panel">
+      <h2>🔗 Connect your Java course repo</h2>
+      <p>Paste the GitHub URL of your instructor's Java repo. We'll clone it and index every .java file — this happens only once. Next time you open the app, it resumes exactly where you left off.</p>
+      <div class="input-row">
+        <input type="text" id="repo-url" placeholder="https://github.com/user/java-course"/>
+        <button onclick="doSetup()">Clone & Index</button>
+      </div>
+      <div class="setup-status info" id="setup-status"></div>
+    </div>
+  `);
+}
+
+async function doSetup(force) {
+  const urlEl = document.getElementById('repo-url');
+  const repo_url = urlEl ? urlEl.value.trim() : '';
+  setStatus('info', '⏳ Cloning and indexing — this takes ~30s…');
+  try {
+    const r = await api('/api/setup', {method:'POST', body:{repo_url, force_reindex:!!force}});
+    S.modules = r.modules;
+    S.ready   = true;
+    renderModules(r.modules, '');
+    const br = document.getElementById('b-repo');
+    if(br){br.textContent=repo_url.split('/').slice(-2).join('/');br.classList.add('on');}
+    setStatus('ok', `✓ Indexed ${r.indexed} files across ${r.modules.length} modules`);
+    setTimeout(() => renderDashboard(), 800);
+  } catch(e) {
+    setStatus('err', '✗ ' + e.message);
+  }
+}
+
+function showReindex() {
+  content(`
+    <div class="panel">
+      <h2>↺ Re-index repo</h2>
+      <p>Pull latest changes from your repo and rebuild the index. Your progress is not affected.</p>
+      <button onclick="doSetup(true)">Pull & Re-index</button>
+      <div class="setup-status info" id="setup-status"></div>
+    </div>
+  `);
+}
+
+// ─── dashboard ────────────────────────────────────────────────────────────────
+function renderDashboard() {
+  let banners = '';
+
+  // Due review banner
+  if (S.dueCount > 0) {
+    banners += `
+    <div class="due-banner">
+      <div class="due-count">${S.dueCount}</div>
+      <div class="due-text">
+        <strong>Topics due for review today</strong><br>
+        <span style="font-size:12px;color:var(--muted)">The SRS system flagged these — reviewing them now locks them into memory.</span>
+      </div>
+      <button class="btn-warn btn-sm" onclick="startDueReview()">Review now →</button>
+    </div>`;
+  }
+
+  // Resume banner if there's an unfinished task
+  if (S.task) {
+    banners += `
+    <div class="resume-banner">
+      <div style="font-size:24px">↩</div>
+      <div class="rb-text">
+        <div class="rb-title">${S.task.task_title}</div>
+        <div class="rb-sub">${S.task.module || 'general'} · ${S.task.mode} · unfinished</div>
+      </div>
+      <button onclick="renderTaskUI(S.task)">Resume →</button>
+      <button class="btn-ghost btn-sm" onclick="S.task=null;renderDashboard()">Discard</button>
+    </div>`;
+  }
+
+  content(`
+    ${banners}
+    <div class="panel">
+      <h2>🎯 New practice session</h2>
+      <p>Choose a mode below, pick difficulty, then generate a task from your actual course code.</p>
+
+      <div class="aside-label" style="padding:0 0 10px">Practice mode</div>
+      <div class="mode-grid" id="mode-grid">
+        ${modeCard('fill_blank','✏️','Fill the blank','Key lines removed — fill them in')}
+        ${modeCard('reconstruct','🔧','Reconstruct','Signature given, write the body')}
+        ${modeCard('explain','💬','Explain','Full code — annotate each block')}
+        ${modeCard('cold_write','❄️','Cold write','Problem statement only, full solution')}
+      </div>
+
+      <div class="aside-label" style="padding:0 0 10px">Difficulty</div>
+      <div class="diff-row" id="diff-row">
+        ${diffBtn('easy')} ${diffBtn('medium',true)} ${diffBtn('hard')}
+      </div>
+
+      <button id="gen-btn" onclick="generateTask()">Generate task →</button>
+    </div>
+
+    <div id="task-area"></div>
+  `);
+
+  // Re-apply saved selections
+  setModeUI(S.mode);
+  setDiffUI(S.difficulty);
+}
+
+function modeCard(id, icon, name, desc) {
+  return `<div class="mode-card${S.mode===id?' sel':''}" onclick="setModeUI('${id}',this)" data-mode="${id}">
+    <div class="mode-icon">${icon}</div>
+    <div class="mode-name">${name}</div>
+    <div class="mode-desc">${desc}</div>
+  </div>`;
+}
+function diffBtn(d, sel) {
+  return `<button class="diff-btn${(sel||(S.difficulty===d))?' sel':''}" onclick="setDiffUI('${d}')" data-diff="${d}">${d}</button>`;
+}
+
+function setModeUI(m) {
+  S.mode = m;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.toggle('sel', c.dataset.mode===m));
+  saveSessionPatch({last_mode: m});
+}
+function setDiffUI(d) {
+  S.difficulty = d;
+  document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('sel', b.dataset.diff===d));
+  saveSessionPatch({last_difficulty: d});
+}
+
+// ─── modules sidebar ──────────────────────────────────────────────────────────
+function renderModules(modules, active) {
+  const list = document.getElementById('module-list');
+  list.innerHTML = `<button class="mod-btn${active===''?' active':''}" onclick="setModule('',this)">📂 All modules</button>`;
+  modules.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'mod-btn' + (m===active?' active':'');
+    btn.dataset.mod = m;
+    btn.onclick = () => setModule(m, btn);
+    btn.innerHTML = `<span>${m}</span>`;
+    list.appendChild(btn);
+  });
+}
+
+function setModule(m, el) {
+  S.module = m;
+  document.querySelectorAll('.mod-btn').forEach(b => b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  saveSessionPatch({last_module: m});
+}
+
+// ─── generate task ────────────────────────────────────────────────────────────
+async function generateTask() {
+  const ta = document.getElementById('task-area');
+  if(ta) ta.innerHTML = `<div class="loading"><div class="spinner"></div>Generating task from your code…</div>`;
+  document.getElementById('gen-btn').disabled = true;
+  try {
+    const task = await api('/api/practice', {method:'POST', body:{module:S.module, mode:S.mode, difficulty:S.difficulty}});
+    S.task = task;
+    renderTaskUI(task);
+  } catch(e) {
+    if(ta) ta.innerHTML = `<div class="empty"><div class="ico">⚠️</div>${e.message}</div>`;
+  }
+  const gb = document.getElementById('gen-btn');
+  if(gb) gb.disabled = false;
+}
+
+function renderTaskUI(task) {
+  const ta = document.getElementById('task-area');
+  if(!ta) return;
+  const concepts = (task.concepts||[]).map(c=>`<span class="tag c">${c}</span>`).join('');
+  ta.innerHTML = `
+  <div class="panel">
+    <div class="task-title">${h(task.task_title)}</div>
+    <div class="task-meta">
+      <span class="tag">${task.module||'general'}</span>
+      <span class="tag">${task.mode}</span>
+      <span class="tag">${S.difficulty}</span>
+      ${task.source_file?`<span class="tag">📄 ${task.source_file}</span>`:''}
+    </div>
+    <div style="margin-bottom:14px">${concepts}</div>
+
+    <div class="instr">${h(task.instructions)}</div>
+
+    <div class="code-wrap">
+      <div class="code-hdr">
+        <div class="dot" style="background:#ff5f56"></div>
+        <div class="dot" style="background:#ffbd2e"></div>
+        <div class="dot" style="background:#27c93f"></div>
+        <span style="margin-left:6px">Your answer</span>
+      </div>
+      <textarea id="answer" placeholder="Write your Java code here…" spellcheck="false">${h(task.starter_code||'')}</textarea>
+    </div>
+
+    <div class="hint vis" id="hint-box" style="display:none">💡 ${h(task.hint)}</div>
+
+    <div class="action-row">
+      <button onclick="submitAnswer()">Submit →</button>
+      <button class="btn-ghost" onclick="toggleHint()">💡 Hint</button>
+      <button class="btn-ghost" onclick="generateTask()">New task</button>
+    </div>
+  </div>
+  <div id="fb-area"></div>`;
+}
+
+function toggleHint() {
+  const hb = document.getElementById('hint-box');
+  if(hb) { hb.style.display = hb.style.display==='none' ? 'block' : 'none'; }
+}
+
+// ─── submit ───────────────────────────────────────────────────────────────────
+async function submitAnswer() {
+  const ans = document.getElementById('answer');
+  if(!ans || !ans.value.trim()) return toast('Write something first!');
+  const fb = document.getElementById('fb-area');
+  fb.innerHTML = `<div class="loading"><div class="spinner"></div>Evaluating…</div>`;
+  try {
+    const feedback = await api('/api/evaluate', {method:'POST', body:{task:S.task, attempt:ans.value}});
+    renderFeedback(feedback);
+    refreshStats();
+  } catch(e) {
+    fb.innerHTML = `<div class="empty"><div class="ico">⚠️</div>${e.message}</div>`;
+  }
+}
+
+function renderFeedback(fb) {
+  const fba = document.getElementById('fb-area');
+  const sc  = fb.score >= 80 ? 'g' : fb.score >= 50 ? 'o' : 'r';
+  const ve  = fb.verdict==='correct'?'✅':fb.verdict==='partial'?'🟡':'❌';
+  fba.innerHTML = `
+  <div class="panel fb-panel">
+    <div class="score-row">
+      <div class="score-num ${sc}">${fb.score}</div>
+      <div>
+        <div class="verdict">${ve} ${fb.verdict}</div>
+        <div class="srs-note">Next review: ${fb.next_review} (in ${fb.srs_interval}d)</div>
+      </div>
+    </div>
+    <div class="fb-grid">
+      <div class="fb-card"><div class="fc-lbl">✅ Went well</div><div class="fc-txt">${h(fb.what_went_well)}</div></div>
+      <div class="fb-card"><div class="fc-lbl">🔧 Fix this</div><div class="fc-txt">${h(fb.what_to_fix)}</div></div>
+    </div>
+    <div class="insight"><strong>💡 Key insight</strong>${h(fb.key_insight)}</div>
+    <button class="btn-ghost btn-sm" onclick="document.getElementById('sol').classList.toggle('vis')">Show solution</button>
+    <pre class="sol-code" id="sol">${h(S.task?.solution||'')}</pre>
+    <div class="action-row" style="margin-top:16px">
+      <button onclick="generateTask()">Next task →</button>
+      <button class="btn-ghost" onclick="renderDashboard()">Back to dashboard</button>
+    </div>
+  </div>`;
+}
+
+// ─── due review ───────────────────────────────────────────────────────────────
+async function startDueReview() {
+  // Set mode to reconstruct for review (harder = better retention)
+  S.mode = 'reconstruct';
+  renderDashboard();
+  await generateTask();
+}
+
+// ─── progress detail ──────────────────────────────────────────────────────────
+async function showProgress() {
+  showLoading('Loading progress…');
+  const p = await api('/api/progress');
+  let rows = '';
+  Object.entries(p.by_module||{}).forEach(([mod, m]) => {
+    rows += `<tr>
+      <td style="padding:8px 12px;font-family:var(--mono);font-size:13px">${mod}</td>
+      <td style="padding:8px 12px;text-align:center">${m.attempts}</td>
+      <td style="padding:8px 12px;text-align:center;color:${m.avg_score>=80?'var(--a3)':m.avg_score>=50?'var(--a2)':'var(--red)'}">${m.avg_score}%</td>
+      <td style="padding:8px 12px;text-align:center;color:${m.due>0?'var(--a2)':'var(--muted)'}">${m.due}</td>
+    </tr>`;
+  });
+  content(`
+    <div class="panel">
+      <h2>📊 Progress by module</h2>
+      <p>${p.total_attempts} total attempts · ${p.topics_practiced} topics · avg ${p.avg_score}% · ${p.due_count} due today</p>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead><tr style="color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-family:var(--mono)">
+          <th style="padding:6px 12px;text-align:left">Module</th>
+          <th style="padding:6px 12px">Attempts</th>
+          <th style="padding:6px 12px">Avg Score</th>
+          <th style="padding:6px 12px">Due</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div style="margin-top:18px"><button class="btn-ghost" onclick="renderDashboard()">← Back</button></div>
+    </div>
+  `);
+}
+
+// ─── helpers ──────────────────────────────────────────────────────────────────
+function content(html) { document.getElementById('content').innerHTML = html; }
+function showLoading(msg) { content(`<div class="loading"><div class="spinner"></div>${msg}</div>`); }
+function showErr(msg) { content(`<div class="empty"><div class="ico">⚠️</div><div style="white-space:pre">${msg}</div></div>`); }
+function setStatus(type, msg) {
+  const el = document.getElementById('setup-status');
+  if(el) { el.textContent = msg; el.className = 'setup-status ' + type; }
+}
+function h(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function toast(msg, dur=3000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(() => t.style.display='none', dur);
+}
+async function refreshStats() {
+  const b = await api('/api/boot').catch(()=>null);
+  if(b) updateHeader(b.system, b.progress_summary);
+}
+async function saveSessionPatch(patch) {
+  await api('/api/session', {method:'PATCH', body:patch}).catch(()=>{});
+}
+async function api(path, opts={}) {
+  const res = await fetch(path, {
+    method: opts.method || 'GET',
+    headers: opts.body ? {'Content-Type':'application/json'} : {},
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+boot();
+</script>
+</body>
+</html>

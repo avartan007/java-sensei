@@ -1,0 +1,16 @@
+# Secrets & local runtime state
+.env
+chroma_db/
+repo/
+system_state.json
+progress.json
+session.json
+
+# Python & OS junk
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.log
