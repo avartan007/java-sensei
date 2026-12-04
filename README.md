@@ -57,3 +57,7 @@ java-sensei/
 ```
 
 *(Runtime folders `repo/`, `chroma_db/`, `.env`, and JSON state files are created locally on first run and excluded from Git.)*
+
+## Non-Commercial & Privacy Notice
+
+This is a free, non-commercial educational/portfolio project provided **as-is** under the MIT License. Independent educational tool. Java is a registered trademark of Oracle and/or its affiliates; not affiliated with Oracle. No third-party analytics, ad pixels, or tracking SDKs are included. For privacy, data-erasure (India DPDP), or copyright/takedown requests, please open an issue on this repository or refer to `SECURITY.md`.

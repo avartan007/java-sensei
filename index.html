@@ -2,9 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Java Sensei</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Java Sensei — AI Java Learning Coach</title>
+<meta name="description" content="Java Sensei — Interactive AI-assisted Java learning, semantic codebase Q&A, and progress tracker."/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Java Sensei — AI Java Learning Coach"/>
+<meta property="og:description" content="Interactive AI-assisted Java learning, semantic codebase Q&A, and daily progress tracking."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Java Sensei — AI Java Learning Coach"/>
+<meta name="twitter:description" content="Interactive AI-assisted Java learning and semantic codebase Q&A."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Java Sensei",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "description": "Interactive AI-assisted Java learning and codebase Q&A web application."
+}
+</script>
 <style>
 :root {
   --bg:#0a0a0f; --surface:#111118; --s2:#1a1a24; --s3:#222230;
@@ -13,12 +33,12 @@
   --mono:'JetBrains Mono',monospace; --sans:'Syne',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100dvh;overflow-x:hidden;}
 
 /* layout */
-#app{display:flex;flex-direction:column;height:100vh;}
+#app{display:flex;flex-direction:column;height:100dvh;}
 header{border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;gap:14px;background:var(--surface);flex-shrink:0;}
-.logo{font-size:20px;font-weight:800;letter-spacing:-.5px;}
+.logo{font-size:20px;font-weight:600;letter-spacing:-.5px;}
 .logo em{color:var(--accent);font-style:normal;}
 .logo-sub{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
 .hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
@@ -32,18 +52,18 @@ header{border-bottom:1px solid var(--border);padding:14px 28px;display:flex;alig
 /* sidebar */
 aside{border-right:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;overflow-y:auto;}
 .aside-section{padding:18px 0 4px;}
-.aside-label{font-size:10px;font-family:var(--mono);color:var(--muted);padding:0 18px 8px;letter-spacing:2px;text-transform:uppercase;}
-.mod-btn{background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:12px;padding:8px 18px;text-align:left;cursor:pointer;border-left:3px solid transparent;transition:all .15s;display:flex;justify-content:space-between;align-items:center;width:100%;}
+.aside-label{font-size:10px;font-family:var(--mono);color:var(--muted);padding:0 18px 8px;}
+.mod-btn{background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:12px;padding:8px 18px;text-align:left;cursor:pointer;border-left:3px solid transparent;transition:transform .15s cubic-bezier(0.23,1,0.32,1),background-color .15s cubic-bezier(0.23,1,0.32,1),border-color .15s cubic-bezier(0.23,1,0.32,1),color .15s cubic-bezier(0.23,1,0.32,1);display:flex;justify-content:space-between;align-items:center;width:100%;}
 .mod-btn:hover{color:var(--text);background:var(--s2);}
 .mod-btn.active{color:var(--accent);border-left-color:var(--accent);background:var(--s2);}
 .mod-btn .due-dot{background:var(--a2);border-radius:50%;width:6px;height:6px;flex-shrink:0;}
 .sdivider{height:1px;background:var(--border);margin:8px 0;}
 .stat-block{padding:12px 18px;}
-.stat-label{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.stat-label{font-size:10px;color:var(--muted);font-family:var(--mono);margin-bottom:8px;}
 .stat-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;}
-.stat-val{color:var(--a2);font-family:var(--mono);font-weight:700;}
+.stat-val{color:var(--a2);font-family:var(--mono);font-weight:600;}
 .sidebar-action{margin:4px 10px;}
-.sidebar-action button{width:100%;background:var(--s2);border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:11px;padding:7px;border-radius:6px;cursor:pointer;transition:all .15s;}
+.sidebar-action button{width:100%;background:var(--s2);border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:11px;padding:7px;border-radius:6px;cursor:pointer;transition:transform .15s cubic-bezier(0.23,1,0.32,1),background-color .15s cubic-bezier(0.23,1,0.32,1),border-color .15s cubic-bezier(0.23,1,0.32,1),color .15s cubic-bezier(0.23,1,0.32,1);}
 .sidebar-action button:hover{color:var(--text);border-color:var(--accent);}
 
 /* content */
@@ -51,11 +71,11 @@ aside{border-right:1px solid var(--border);background:var(--surface);display:fle
 
 /* panels */
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;}
-.panel h2{font-size:17px;font-weight:700;margin-bottom:5px;}
+.panel h2{font-size:17px;font-weight:600;margin-bottom:5px;}
 .panel p{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6;}
 
 /* inputs */
-input[type=text]{flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:13px;padding:9px 13px;border-radius:8px;outline:none;transition:border-color .15s;}
+input[type=text]{flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:13px;padding:9px 13px;border-radius:8px;transition:border-color .15s;}
 input[type=text]:focus{border-color:var(--accent);}
 input[type=text]::placeholder{color:var(--muted);}
 .input-row{display:flex;gap:10px;}
@@ -71,11 +91,11 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 
 /* mode cards */
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;}
-.mode-card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .15s;}
+.mode-card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;transition:transform .15s cubic-bezier(0.23,1,0.32,1),background-color .15s cubic-bezier(0.23,1,0.32,1),border-color .15s cubic-bezier(0.23,1,0.32,1),color .15s cubic-bezier(0.23,1,0.32,1);}
 .mode-card:hover{border-color:var(--accent);}
 .mode-card.sel{border-color:var(--accent);background:rgba(124,106,247,.1);}
 .mode-icon{font-size:18px;margin-bottom:4px;}
-.mode-name{font-size:12px;font-weight:700;}
+.mode-name{font-size:12px;font-weight:600;}
 .mode-desc{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4;}
 
 /* diff buttons */
@@ -86,16 +106,16 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 /* due review banner */
 .due-banner{background:rgba(247,194,106,.07);border:1px solid rgba(247,194,106,.25);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;}
 .due-banner .due-text{flex:1;font-size:13px;}
-.due-banner .due-count{font-size:22px;font-weight:800;color:var(--a2);font-family:var(--mono);}
+.due-banner .due-count{font-size:22px;font-weight:600;color:var(--a2);font-family:var(--mono);}
 
 /* resume banner */
 .resume-banner{background:rgba(124,106,247,.07);border:1px solid rgba(124,106,247,.25);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;}
 .resume-banner .rb-text{flex:1;}
-.resume-banner .rb-title{font-size:13px;font-weight:700;margin-bottom:2px;}
+.resume-banner .rb-title{font-size:13px;font-weight:600;margin-bottom:2px;}
 .resume-banner .rb-sub{font-size:11px;color:var(--muted);font-family:var(--mono);}
 
 /* task */
-.task-title{font-size:19px;font-weight:700;margin-bottom:6px;}
+.task-title{font-size:19px;font-weight:600;margin-bottom:6px;}
 .task-meta{font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:10px;}
 .tag{display:inline-block;background:var(--s2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-size:10px;font-family:var(--mono);color:var(--muted);margin-right:4px;}
 .tag.c{border-color:rgba(124,106,247,.4);color:var(--accent);}
@@ -103,7 +123,7 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 .code-wrap{background:#080810;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px;}
 .code-hdr{background:var(--s2);border-bottom:1px solid var(--border);padding:7px 13px;display:flex;align-items:center;gap:7px;font-size:11px;font-family:var(--mono);color:var(--muted);}
 .dot{width:8px;height:8px;border-radius:50%;}
-textarea{width:100%;background:transparent;border:none;outline:none;color:#c9d1d9;font-family:var(--mono);font-size:13px;padding:14px;line-height:1.7;resize:vertical;min-height:200px;}
+textarea{width:100%;background:transparent;border:none;color:#c9d1d9;font-family:var(--mono);font-size:13px;padding:14px;line-height:1.7;resize:vertical;min-height:200px;}
 .hint{background:rgba(247,194,106,.05);border:1px solid rgba(247,194,106,.2);border-radius:8px;padding:11px 14px;font-size:12px;color:var(--a2);font-family:var(--mono);line-height:1.6;display:none;margin-bottom:12px;}
 .hint.vis{display:block;}
 .action-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
@@ -112,16 +132,16 @@ textarea{width:100%;background:transparent;border:none;outline:none;color:#c9d1d
 .fb-panel{animation:rise .3s ease;}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .score-row{display:flex;align-items:center;gap:18px;margin-bottom:18px;}
-.score-num{font-size:52px;font-weight:800;font-family:var(--mono);line-height:1;}
+.score-num{font-size:52px;font-weight:600;font-family:var(--mono);line-height:1;}
 .score-num.g{color:var(--a3)}.score-num.o{color:var(--a2)}.score-num.r{color:var(--red);}
-.verdict{font-size:14px;font-weight:700;margin-bottom:3px;}
+.verdict{font-size:14px;font-weight:600;margin-bottom:3px;}
 .srs-note{font-size:11px;color:var(--muted);font-family:var(--mono);}
 .fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
 .fb-card{background:var(--s2);border-radius:8px;padding:13px;}
-.fc-lbl{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;font-family:var(--mono);}
+.fc-lbl{font-size:10px;color:var(--muted);margin-bottom:5px;font-family:var(--mono);}
 .fc-txt{font-size:13px;line-height:1.6;}
 .insight{background:rgba(124,106,247,.08);border:1px solid rgba(124,106,247,.3);border-radius:8px;padding:13px 15px;font-size:13px;line-height:1.6;margin-bottom:14px;}
-.insight strong{color:var(--accent);font-size:10px;display:block;margin-bottom:5px;letter-spacing:1px;text-transform:uppercase;font-family:var(--mono);}
+.insight strong{color:var(--accent);font-size:10px;display:block;margin-bottom:5px;font-family:var(--mono);}
 .sol-code{background:#080810;border:1px solid var(--border);border-radius:8px;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.7;color:#c9d1d9;white-space:pre-wrap;display:none;margin-top:8px;}
 .sol-code.vis{display:block;}
 
@@ -140,6 +160,39 @@ textarea{width:100%;background:transparent;border:none;outline:none;color:#c9d1d
 
 /* toast */
 #toast{position:fixed;bottom:22px;right:22px;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:11px 16px;font-size:13px;color:var(--text);display:none;z-index:999;max-width:280px;animation:rise .2s ease;}
+
+/* UI/UX Pro Max + Emil Design-Eng Polish */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+button, a, [role="button"] {
+  touch-action: manipulation;
+}
+button:not(:disabled):active, [role="button"]:not([aria-disabled="true"]):active {
+  transform: scale(0.97);
+}
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+input, textarea, select {
+  font-size: max(16px, 1rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.stat-val,.due-count,.score-num{font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
@@ -162,7 +215,7 @@ textarea{width:100%;background:transparent;border:none;outline:none;color:#c9d1d
       <div class="aside-section">
         <div class="aside-label">Modules</div>
         <div id="module-list">
-          <button class="mod-btn active" onclick="setModule('',this)">📂 All modules</button>
+          <button class="mod-btn active" onclick="setModule('',this)">All modules</button>
         </div>
       </div>
       <div class="sdivider"></div>
@@ -175,7 +228,7 @@ textarea{width:100%;background:transparent;border:none;outline:none;color:#c9d1d
       </div>
       <div class="sdivider"></div>
       <div class="sidebar-action"><button onclick="showReindex()">↺ Re-index repo</button></div>
-      <div class="sidebar-action"><button onclick="showProgress()">📊 Progress detail</button></div>
+      <div class="sidebar-action"><button onclick="showProgress()">Progress detail</button></div>
     </aside>
 
     <div class="content" id="content">
@@ -245,7 +298,7 @@ function updateHeader(sys, ps) {
   }
   if (ps.streak_today > 0) {
     const bs = document.getElementById('b-streak');
-    bs.textContent = `🔥 ${ps.streak_today} today`; bs.style.display=''; bs.className='badge fire';
+    bs.textContent = `${ps.streak_today} today`; bs.style.display=''; bs.className='badge fire';
   }
   document.getElementById('s-att').textContent = ps.total_attempts;
   document.getElementById('s-top').textContent = ps.topics_practiced;
@@ -257,7 +310,7 @@ function updateHeader(sys, ps) {
 function renderSetup() {
   content(`
     <div class="panel">
-      <h2>🔗 Connect your Java course repo</h2>
+      <h2>Connect your Java course repo</h2>
       <p>Paste the GitHub URL of your instructor's Java repo. We'll clone it and index every .java file — this happens only once. Next time you open the app, it resumes exactly where you left off.</p>
       <div class="input-row">
         <input type="text" id="repo-url" placeholder="https://github.com/user/java-course"/>
@@ -279,10 +332,10 @@ async function doSetup(force) {
     renderModules(r.modules, '');
     const br = document.getElementById('b-repo');
     if(br){br.textContent=repo_url.split('/').slice(-2).join('/');br.classList.add('on');}
-    setStatus('ok', `✓ Indexed ${r.indexed} files across ${r.modules.length} modules`);
+    setStatus('ok', `Indexed ${r.indexed} files across ${r.modules.length} modules`);
     setTimeout(() => renderDashboard(), 800);
   } catch(e) {
-    setStatus('err', '✗ ' + e.message);
+    setStatus('err', e.message);
   }
 }
 
@@ -310,7 +363,7 @@ function renderDashboard() {
         <strong>Topics due for review today</strong><br>
         <span style="font-size:12px;color:var(--muted)">The SRS system flagged these — reviewing them now locks them into memory.</span>
       </div>
-      <button class="btn-warn btn-sm" onclick="startDueReview()">Review now →</button>
+      <button class="btn-warn btn-sm" onclick="startDueReview()">Review now</button>
     </div>`;
   }
 
@@ -323,7 +376,7 @@ function renderDashboard() {
         <div class="rb-title">${S.task.task_title}</div>
         <div class="rb-sub">${S.task.module || 'general'} · ${S.task.mode} · unfinished</div>
       </div>
-      <button onclick="renderTaskUI(S.task)">Resume →</button>
+      <button onclick="renderTaskUI(S.task)">Resume session</button>
       <button class="btn-ghost btn-sm" onclick="S.task=null;renderDashboard()">Discard</button>
     </div>`;
   }
@@ -331,15 +384,15 @@ function renderDashboard() {
   content(`
     ${banners}
     <div class="panel">
-      <h2>🎯 New practice session</h2>
+      <h2>New practice session</h2>
       <p>Choose a mode below, pick difficulty, then generate a task from your actual course code.</p>
 
       <div class="aside-label" style="padding:0 0 10px">Practice mode</div>
       <div class="mode-grid" id="mode-grid">
-        ${modeCard('fill_blank','✏️','Fill the blank','Key lines removed — fill them in')}
-        ${modeCard('reconstruct','🔧','Reconstruct','Signature given, write the body')}
-        ${modeCard('explain','💬','Explain','Full code — annotate each block')}
-        ${modeCard('cold_write','❄️','Cold write','Problem statement only, full solution')}
+        ${modeCard('fill_blank','01','Fill the blank','Key lines removed — fill them in')}
+        ${modeCard('reconstruct','02','Reconstruct','Signature given, write the body')}
+        ${modeCard('explain','03','Explain','Full code — annotate each block')}
+        ${modeCard('cold_write','04','Cold write','Problem statement only, full solution')}
       </div>
 
       <div class="aside-label" style="padding:0 0 10px">Difficulty</div>
@@ -347,7 +400,7 @@ function renderDashboard() {
         ${diffBtn('easy')} ${diffBtn('medium',true)} ${diffBtn('hard')}
       </div>
 
-      <button id="gen-btn" onclick="generateTask()">Generate task →</button>
+      <button id="gen-btn" onclick="generateTask()">Generate task</button>
     </div>
 
     <div id="task-area"></div>
@@ -383,13 +436,13 @@ function setDiffUI(d) {
 // ─── modules sidebar ──────────────────────────────────────────────────────────
 function renderModules(modules, active) {
   const list = document.getElementById('module-list');
-  list.innerHTML = `<button class="mod-btn${active===''?' active':''}" onclick="setModule('',this)">📂 All modules</button>`;
+  list.innerHTML = `<button class="mod-btn${active===''?' active':''}" onclick="setModule('',this)">All modules</button>`;
   modules.forEach(m => {
     const btn = document.createElement('button');
     btn.className = 'mod-btn' + (m===active?' active':'');
     btn.dataset.mod = m;
     btn.onclick = () => setModule(m, btn);
-    btn.innerHTML = `<span>${m}</span>`;
+    btn.innerHTML = `<span>${h(m)}</span>`;
     list.appendChild(btn);
   });
 }
@@ -411,7 +464,7 @@ async function generateTask() {
     S.task = task;
     renderTaskUI(task);
   } catch(e) {
-    if(ta) ta.innerHTML = `<div class="empty"><div class="ico">⚠️</div>${e.message}</div>`;
+    if(ta) ta.innerHTML = `<div class="empty"><div class="ico">!</div>${h(e.message)}</div>`;
   }
   const gb = document.getElementById('gen-btn');
   if(gb) gb.disabled = false;
@@ -420,15 +473,15 @@ async function generateTask() {
 function renderTaskUI(task) {
   const ta = document.getElementById('task-area');
   if(!ta) return;
-  const concepts = (task.concepts||[]).map(c=>`<span class="tag c">${c}</span>`).join('');
+  const concepts = (task.concepts||[]).map(c=>`<span class="tag c">${h(c)}</span>`).join('');
   ta.innerHTML = `
   <div class="panel">
     <div class="task-title">${h(task.task_title)}</div>
     <div class="task-meta">
-      <span class="tag">${task.module||'general'}</span>
-      <span class="tag">${task.mode}</span>
-      <span class="tag">${S.difficulty}</span>
-      ${task.source_file?`<span class="tag">📄 ${task.source_file}</span>`:''}
+      <span class="tag">${h(task.module||'general')}</span>
+      <span class="tag">${h(task.mode)}</span>
+      <span class="tag">${h(S.difficulty)}</span>
+      ${task.source_file?`<span class="tag">${h(task.source_file)}</span>`:''}
     </div>
     <div style="margin-bottom:14px">${concepts}</div>
 
@@ -444,11 +497,11 @@ function renderTaskUI(task) {
       <textarea id="answer" placeholder="Write your Java code here…" spellcheck="false">${h(task.starter_code||'')}</textarea>
     </div>
 
-    <div class="hint vis" id="hint-box" style="display:none">💡 ${h(task.hint)}</div>
+    <div class="hint vis" id="hint-box" style="display:none">Hint: ${h(task.hint)}</div>
 
     <div class="action-row">
-      <button onclick="submitAnswer()">Submit →</button>
-      <button class="btn-ghost" onclick="toggleHint()">💡 Hint</button>
+      <button onclick="submitAnswer()">Submit answer</button>
+      <button class="btn-ghost" onclick="toggleHint()">Show hint</button>
       <button class="btn-ghost" onclick="generateTask()">New task</button>
     </div>
   </div>
@@ -471,32 +524,32 @@ async function submitAnswer() {
     renderFeedback(feedback);
     refreshStats();
   } catch(e) {
-    fb.innerHTML = `<div class="empty"><div class="ico">⚠️</div>${e.message}</div>`;
+    fb.innerHTML = `<div class="empty"><div class="ico">!</div>${h(e.message)}</div>`;
   }
 }
 
 function renderFeedback(fb) {
   const fba = document.getElementById('fb-area');
   const sc  = fb.score >= 80 ? 'g' : fb.score >= 50 ? 'o' : 'r';
-  const ve  = fb.verdict==='correct'?'✅':fb.verdict==='partial'?'🟡':'❌';
+  const ve  = fb.verdict==='correct'?'Pass':fb.verdict==='partial'?'Partial':'Needs work';
   fba.innerHTML = `
   <div class="panel fb-panel">
     <div class="score-row">
-      <div class="score-num ${sc}">${fb.score}</div>
+      <div class="score-num ${sc}">${Number(fb.score)||0}</div>
       <div>
-        <div class="verdict">${ve} ${fb.verdict}</div>
-        <div class="srs-note">Next review: ${fb.next_review} (in ${fb.srs_interval}d)</div>
+        <div class="verdict">${ve} ${h(fb.verdict)}</div>
+        <div class="srs-note">Next review: ${h(fb.next_review)} (in ${Number(fb.srs_interval)||1}d)</div>
       </div>
     </div>
     <div class="fb-grid">
-      <div class="fb-card"><div class="fc-lbl">✅ Went well</div><div class="fc-txt">${h(fb.what_went_well)}</div></div>
-      <div class="fb-card"><div class="fc-lbl">🔧 Fix this</div><div class="fc-txt">${h(fb.what_to_fix)}</div></div>
+      <div class="fb-card"><div class="fc-lbl">Went well</div><div class="fc-txt">${h(fb.what_went_well)}</div></div>
+      <div class="fb-card"><div class="fc-lbl">Fix this</div><div class="fc-txt">${h(fb.what_to_fix)}</div></div>
     </div>
-    <div class="insight"><strong>💡 Key insight</strong>${h(fb.key_insight)}</div>
+    <div class="insight"><strong>Key insight</strong>${h(fb.key_insight)}</div>
     <button class="btn-ghost btn-sm" onclick="document.getElementById('sol').classList.toggle('vis')">Show solution</button>
     <pre class="sol-code" id="sol">${h(S.task?.solution||'')}</pre>
     <div class="action-row" style="margin-top:16px">
-      <button onclick="generateTask()">Next task →</button>
+      <button onclick="generateTask()">Next task</button>
       <button class="btn-ghost" onclick="renderDashboard()">Back to dashboard</button>
     </div>
   </div>`;
@@ -517,18 +570,18 @@ async function showProgress() {
   let rows = '';
   Object.entries(p.by_module||{}).forEach(([mod, m]) => {
     rows += `<tr>
-      <td style="padding:8px 12px;font-family:var(--mono);font-size:13px">${mod}</td>
-      <td style="padding:8px 12px;text-align:center">${m.attempts}</td>
-      <td style="padding:8px 12px;text-align:center;color:${m.avg_score>=80?'var(--a3)':m.avg_score>=50?'var(--a2)':'var(--red)'}">${m.avg_score}%</td>
-      <td style="padding:8px 12px;text-align:center;color:${m.due>0?'var(--a2)':'var(--muted)'}">${m.due}</td>
+      <td style="padding:8px 12px;font-family:var(--mono);font-size:13px">${h(mod)}</td>
+      <td style="padding:8px 12px;text-align:center">${Number(m.attempts)||0}</td>
+      <td style="padding:8px 12px;text-align:center;color:${m.avg_score>=80?'var(--a3)':m.avg_score>=50?'var(--a2)':'var(--red)'}">${Number(m.avg_score)||0}%</td>
+      <td style="padding:8px 12px;text-align:center;color:${m.due>0?'var(--a2)':'var(--muted)'}">${Number(m.due)||0}</td>
     </tr>`;
   });
   content(`
     <div class="panel">
-      <h2>📊 Progress by module</h2>
-      <p>${p.total_attempts} total attempts · ${p.topics_practiced} topics · avg ${p.avg_score}% · ${p.due_count} due today</p>
+      <h2>Progress by module</h2>
+      <p>${Number(p.total_attempts)||0} total attempts · ${Number(p.topics_practiced)||0} topics · avg ${Number(p.avg_score)||0}% · ${Number(p.due_count)||0} due today</p>
       <table style="width:100%;border-collapse:collapse;font-size:13px">
-        <thead><tr style="color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-family:var(--mono)">
+        <thead><tr style="color:var(--muted);font-size:11px;font-family:var(--mono)">
           <th style="padding:6px 12px;text-align:left">Module</th>
           <th style="padding:6px 12px">Attempts</th>
           <th style="padding:6px 12px">Avg Score</th>
@@ -543,13 +596,13 @@ async function showProgress() {
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 function content(html) { document.getElementById('content').innerHTML = html; }
-function showLoading(msg) { content(`<div class="loading"><div class="spinner"></div>${msg}</div>`); }
-function showErr(msg) { content(`<div class="empty"><div class="ico">⚠️</div><div style="white-space:pre">${msg}</div></div>`); }
+function showLoading(msg) { content(`<div class="loading"><div class="spinner"></div>${h(msg)}</div>`); }
+function showErr(msg) { content(`<div class="empty"><div class="ico">!</div><div style="white-space:pre">${h(msg)}</div></div>`); }
 function setStatus(type, msg) {
   const el = document.getElementById('setup-status');
   if(el) { el.textContent = msg; el.className = 'setup-status ' + type; }
 }
-function h(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function h(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function toast(msg, dur=3000) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.display = 'block';

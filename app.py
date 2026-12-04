@@ -5,7 +5,7 @@ import subprocess
 import hashlib
 from pathlib import Path
 from datetime import date, datetime, timedelta
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory, Response
 from flask_cors import CORS
 import chromadb
 from groq import Groq
@@ -23,6 +23,22 @@ SESSION_FILE  = BASE_DIR / "session.json"
 
 app = Flask(__name__, static_folder=str(BASE_DIR), static_url_path="")
 CORS(app)
+
+
+@app.route("/health")
+def health_check():
+    return jsonify({"status": "ok", "service": "java-sensei"})
+
+
+@app.route("/robots.txt")
+def robots_txt():
+    body = (
+        "User-agent: *\nAllow: /\nDisallow: /api/\n\n"
+        "User-agent: GPTBot\nDisallow: /\n\n"
+        "User-agent: ClaudeBot\nDisallow: /\n\n"
+        "User-agent: Google-Extended\nDisallow: /\n"
+    )
+    return Response(body, mimetype="text/plain")
 
 chroma_client = chromadb.PersistentClient(path=str(DB_DIR))
 collection    = chroma_client.get_or_create_collection("java_code")
@@ -191,7 +207,8 @@ def setup():
         r = subprocess.run(["git", "clone", repo_url, str(REPO_DIR)],
                            capture_output=True, text=True)
         if r.returncode != 0:
-            return jsonify({"error": r.stderr.strip()}), 400
+            app.logger.error("git clone failed: %s", r.stderr.strip())
+            return jsonify({"error": "Unable to clone repository."}), 400
         sys_state["repo_cloned"] = True
         sys_state["repo_url"]    = repo_url
         sys_state["indexed"]     = False
@@ -290,7 +307,9 @@ Respond ONLY in this JSON (no markdown fences):
 @app.route("/api/evaluate", methods=["POST"])
 def evaluate():
     data    = request.json or {}
-    task    = data.get("task", {})
+    client_task = data.get("task", {})
+    server_task = get_session().get("current_task") or {}
+    task    = server_task if server_task else client_task
     attempt = data.get("attempt", "")
 
     prompt = f"""You are a Java tutor evaluating a student's attempt.
